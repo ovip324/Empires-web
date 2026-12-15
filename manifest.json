@@ -1,0 +1,17 @@
+{
+  "name": "Empires & Allies Web",
+  "short_name": "Empires Web",
+  "description": "Estrategia isométrica de construcción de islas, ejércitos, barcos, aviones y Titanes.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b2545",
+  "theme_color": "#134074",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23134074'/%3E%3Cpolygon points='96,26 164,66 96,106 28,66' fill='%2356ab2f'/%3E%3Cpolygon points='28,66 96,106 96,130 28,90' fill='%23c2a15f'/%3E%3Cpolygon points='164,66 96,106 96,130 164,90' fill='%239b7e46'/%3E%3Ctext x='96' y='172' font-size='34' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffd166'%3EE%26A%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

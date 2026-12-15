@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#134074" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Empires & Allies Web — Isla Isométrica</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- HUD SUPERIOR -->
+  <header class="hud-top">
+    <div class="hud-left">
+      <div class="commander-badge">
+        <div class="level-star" id="hudLevel">1</div>
+        <div class="commander-meta">
+          <span class="island-title">ISLA IMPERIAL</span>
+          <div class="mini-stats">
+            <span title="Población">👥 <strong id="hudPop">0/0</strong></span>
+            <span title="Unidades desplegadas">⚔️ <strong id="hudArmy">0</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-resources">
+      <div class="res-pill res-coins" title="Monedas">
+        <span class="res-icon">🪙</span>
+        <span class="res-val" id="resCoins">0</span>
+      </div>
+      <div class="res-pill res-wood" title="Madera">
+        <span class="res-icon">🪵</span>
+        <span class="res-val" id="resWood">0</span>
+      </div>
+      <div class="res-pill res-oil" title="Petróleo">
+        <span class="res-icon">🛢️</span>
+        <span class="res-val" id="resOil">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTROLES DE COLOCACIÓN / MOVIMIENTO -->
+  <div id="placementBar" class="placement-bar hidden">
+    <div class="placement-info">
+      <span id="placementLabel">Colocar edificio</span>
+      <small id="placementHint">Toca una casilla libre o arrastra la cámara</small>
+    </div>
+    <div class="placement-actions">
+      <button id="btnCancelPlace" class="btn-round btn-danger" title="Cancelar">✕</button>
+      <button id="btnConfirmPlace" class="btn-round btn-success" title="Confirmar">✓</button>
+    </div>
+  </div>
+
+  <!-- BARRA CONTEXTUAL INFERIOR -->
+  <div id="contextBar" class="context-bar hidden">
+    <div class="context-header">
+      <strong id="ctxTitle">Edificio</strong>
+      <span id="ctxSub" class="ctx-sub">Nivel 1</span>
+      <button id="btnCloseCtx" class="btn-close-mini" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="ctxButtons" class="context-buttons"></div>
+  </div>
+
+  <!-- BOTONES PRINCIPALES INFERIORES -->
+  <div class="hud-bottom-left">
+    <button id="btnCampaign" class="btn-main btn-attack">
+      <span class="btn-emoji">🗺️</span>
+      <span>ATACAR</span>
+    </button>
+    <button id="btnCollectAll" class="btn-sub" title="Recolectar todo lo listo">
+      <span>💰</span>
+      <span id="collectBadge" class="badge hidden">0</span>
+    </button>
+    <button id="btnSound" class="btn-sub" title="Activar/Silenciar sonido">🔊</button>
+    <button id="btnReset" class="btn-sub" title="Reiniciar isla">🔄</button>
+  </div>
+
+  <div class="hud-bottom-right">
+    <div class="zoom-controls">
+      <button id="btnZoomIn" class="btn-zoom" title="Acercar">+</button>
+      <button id="btnZoomOut" class="btn-zoom" title="Alejar">−</button>
+      <button id="btnCenter" class="btn-zoom" title="Centrar isla">⌖</button>
+    </div>
+    <button id="btnShop" class="btn-main btn-shop">
+      <span class="btn-emoji">🏗️</span>
+      <span>TIENDA</span>
+    </button>
+  </div>
+
+  <!-- PANEL DE TIENDA -->
+  <section id="shopModal" class="drawer hidden">
+    <div class="drawer-header">
+      <div class="drawer-tabs">
+        <button class="tab-btn active" data-cat="economy">🏠 Economía</button>
+        <button class="tab-btn" data-cat="military">🎖️ Militar</button>
+        <button class="tab-btn" data-cat="naval">⚓ Naval</button>
+        <button class="tab-btn" data-cat="defense">🛡️ Defensa</button>
+      </div>
+      <button id="btnCloseShop" class="btn-close">✕</button>
+    </div>
+    <div id="shopGrid" class="shop-grid"></div>
+  </section>
+
+  <!-- MODAL DE ENTRENAMIENTO -->
+  <section id="trainModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="trainTitle">Entrenar Unidades</h2>
+          <p id="trainSubtitle" class="muted">Las unidades se desplegarán físicamente en tu isla.</p>
+        </div>
+        <button id="btnCloseTrain" class="btn-close">✕</button>
+      </div>
+      <div id="trainQueueBox" class="queue-box hidden"></div>
+      <div id="trainList" class="train-list"></div>
+    </div>
+  </section>
+
+  <!-- MODAL DE CAMPAÑA (AVANCE FASE 2) -->
+  <section id="campaignModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>Mapa de Campaña — Próxima Fase 2</h2>
+          <p class="muted">Tu ejército desplegado en la isla estará listo para los combates 5 vs. 5.</p>
+        </div>
+        <button id="btnCloseCampaign" class="btn-close">✕</button>
+      </div>
+      <div id="armySummary" class="army-summary"></div>
+      <div class="phase2-banner">
+        <strong>⚔️ Motor de Combate 5 vs. 5 e Invasiones</strong>
+        <p>En la Fase 2 activaremos las islas de la Alianza Oscura, invasiones directas sobre tus edificios y batallas por turnos con ventajas por subclase (Infantería, Blindados, Artillería, Cazas, Bombarderos, Buques, Submarinos y Titanes).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- AVISO SI SE ABRE CON file:// -->
+  <div id="protocolError" class="modal hidden">
+    <div class="modal-card">
+      <h2>⚠️ Ejecuta mediante servidor web o GitHub Pages</h2>
+      <p>Los navegadores bloquean la carga de archivos <code>data/*.json</code> al abrir <code>index.html</code> directamente desde la carpeta local (<code>file://</code>).</p>
+      <p style="margin-top:8px;">Súbelo a <strong>GitHub Pages</strong> o usa la extensión <strong>Live Server</strong> en Visual Studio Code para jugarlo al instante.</p>
+    </div>
+  </div>
+
+  <script src="./js/storage.js"></script>
+  <script src="./js/camera.js"></script>
+  <script src="./js/isoEngine.js"></script>
+  <script src="./js/island.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
