@@ -1,0 +1,245 @@
+{
+  "hq": {
+    "id": "hq",
+    "name": "Cuartel General",
+    "category": "economy",
+    "terrain": "land",
+    "size": 3,
+    "maxCount": 1,
+    "cost": {
+      "coins": 0,
+      "wood": 0,
+      "oil": 0
+    },
+    "upgradeBase": {
+      "coins": 400,
+      "wood": 150,
+      "oil": 100
+    },
+    "popCap": 16,
+    "produces": {
+      "resource": "coins",
+      "amount": 50,
+      "intervalSec": 30
+    },
+    "description": "Centro de mando de tu isla. Aumenta la población base y genera impuestos."
+  },
+  "house": {
+    "id": "house",
+    "name": "Villa Residencial",
+    "category": "economy",
+    "terrain": "land",
+    "size": 2,
+    "maxCount": 12,
+    "cost": {
+      "coins": 150,
+      "wood": 40,
+      "oil": 0
+    },
+    "upgradeBase": {
+      "coins": 180,
+      "wood": 60,
+      "oil": 0
+    },
+    "popCap": 10,
+    "produces": {
+      "resource": "coins",
+      "amount": 75,
+      "intervalSec": 22
+    },
+    "description": "Aumenta el límite de población (+10) y genera monedas."
+  },
+  "sawmill": {
+    "id": "sawmill",
+    "name": "Aserradero",
+    "category": "economy",
+    "terrain": "land",
+    "size": 2,
+    "maxCount": 6,
+    "cost": {
+      "coins": 180,
+      "wood": 20,
+      "oil": 0
+    },
+    "upgradeBase": {
+      "coins": 200,
+      "wood": 50,
+      "oil": 20
+    },
+    "popCap": 0,
+    "produces": {
+      "resource": "wood",
+      "amount": 45,
+      "intervalSec": 20
+    },
+    "description": "Produce madera para construir edificios y embarcaciones."
+  },
+  "oil_rig": {
+    "id": "oil_rig",
+    "name": "Torre Petrolera",
+    "category": "economy",
+    "terrain": "land",
+    "size": 2,
+    "maxCount": 6,
+    "cost": {
+      "coins": 240,
+      "wood": 60,
+      "oil": 0
+    },
+    "upgradeBase": {
+      "coins": 260,
+      "wood": 80,
+      "oil": 30
+    },
+    "popCap": 0,
+    "produces": {
+      "resource": "oil",
+      "amount": 40,
+      "intervalSec": 24
+    },
+    "description": "Extrae petróleo indispensable para vehículos, aviones, barcos y Titanes."
+  },
+  "park": {
+    "id": "park",
+    "name": "Plaza Imperial",
+    "category": "economy",
+    "terrain": "land",
+    "size": 1,
+    "maxCount": 20,
+    "cost": {
+      "coins": 100,
+      "wood": 20,
+      "oil": 0
+    },
+    "upgradeBase": {
+      "coins": 120,
+      "wood": 30,
+      "oil": 0
+    },
+    "popCap": 4,
+    "produces": null,
+    "description": "Embellece la isla y suma +4 de población máxima."
+  },
+  "barracks": {
+    "id": "barracks",
+    "name": "Cuartel Terrestre",
+    "category": "military",
+    "terrain": "land",
+    "size": 2,
+    "maxCount": 4,
+    "cost": {
+      "coins": 280,
+      "wood": 80,
+      "oil": 20
+    },
+    "upgradeBase": {
+      "coins": 320,
+      "wood": 100,
+      "oil": 50
+    },
+    "popCap": 0,
+    "produces": null,
+    "trains": [
+      "infantry",
+      "tank",
+      "artillery"
+    ],
+    "description": "Entrena Infantería, Tanques y Artillería que se despliegan en tu isla."
+  },
+  "hangar": {
+    "id": "hangar",
+    "name": "Hangar Aéreo",
+    "category": "military",
+    "terrain": "land",
+    "size": 2,
+    "maxCount": 3,
+    "cost": {
+      "coins": 460,
+      "wood": 120,
+      "oil": 90
+    },
+    "upgradeBase": {
+      "coins": 500,
+      "wood": 150,
+      "oil": 120
+    },
+    "popCap": 0,
+    "produces": null,
+    "trains": [
+      "fighter",
+      "bomber"
+    ],
+    "description": "Fabrica Cazas Interceptores y Bombarderos Pesados."
+  },
+  "titan_factory": {
+    "id": "titan_factory",
+    "name": "Fábrica de Titanes",
+    "category": "military",
+    "terrain": "land",
+    "size": 3,
+    "maxCount": 2,
+    "cost": {
+      "coins": 850,
+      "wood": 220,
+      "oil": 180
+    },
+    "upgradeBase": {
+      "coins": 900,
+      "wood": 260,
+      "oil": 220
+    },
+    "popCap": 0,
+    "produces": null,
+    "trains": [
+      "titan"
+    ],
+    "description": "Ensambla Titanes Coloso de alto poder para dominar el campo de batalla."
+  },
+  "shipyard": {
+    "id": "shipyard",
+    "name": "Astillero Naval",
+    "category": "naval",
+    "terrain": "water",
+    "size": 2,
+    "maxCount": 4,
+    "cost": {
+      "coins": 400,
+      "wood": 140,
+      "oil": 60
+    },
+    "upgradeBase": {
+      "coins": 450,
+      "wood": 160,
+      "oil": 90
+    },
+    "popCap": 0,
+    "produces": null,
+    "trains": [
+      "destroyer",
+      "submarine"
+    ],
+    "description": "Se construye en el mar costero. Fabrica Destructores y Submarinos."
+  },
+  "turret": {
+    "id": "turret",
+    "name": "Torreta Defensiva",
+    "category": "defense",
+    "terrain": "land",
+    "size": 1,
+    "maxCount": 16,
+    "cost": {
+      "coins": 200,
+      "wood": 50,
+      "oil": 35
+    },
+    "upgradeBase": {
+      "coins": 240,
+      "wood": 70,
+      "oil": 50
+    },
+    "popCap": 0,
+    "produces": null,
+    "defensePower": 45,
+    "description": "Protege los edificios cercanos frente a invasiones enemigas."
+  }
+}

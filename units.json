@@ -1,0 +1,146 @@
+{
+  "infantry": {
+    "id": "infantry",
+    "name": "Escuadrón de Asalto",
+    "branch": "troop",
+    "branchLabel": "Tropa",
+    "subclass": "Infantería",
+    "terrain": "land",
+    "hp": 120,
+    "atk": 38,
+    "pop": 2,
+    "trainSec": 5,
+    "cost": {
+      "coins": 90,
+      "wood": 0,
+      "oil": 15
+    },
+    "strongVs": "Artillería / Antiaéreos"
+  },
+  "tank": {
+    "id": "tank",
+    "name": "Tanque Blindado",
+    "branch": "troop",
+    "branchLabel": "Tropa",
+    "subclass": "Blindado",
+    "terrain": "land",
+    "hp": 260,
+    "atk": 68,
+    "pop": 4,
+    "trainSec": 8,
+    "cost": {
+      "coins": 180,
+      "wood": 20,
+      "oil": 45
+    },
+    "strongVs": "Infantería / Torres"
+  },
+  "artillery": {
+    "id": "artillery",
+    "name": "Artillería Móvil",
+    "branch": "troop",
+    "branchLabel": "Tropa",
+    "subclass": "Artillería",
+    "terrain": "land",
+    "hp": 170,
+    "atk": 95,
+    "pop": 4,
+    "trainSec": 10,
+    "cost": {
+      "coins": 220,
+      "wood": 30,
+      "oil": 60
+    },
+    "strongVs": "Blindados / Barcos"
+  },
+  "fighter": {
+    "id": "fighter",
+    "name": "Caza Interceptor",
+    "branch": "air",
+    "branchLabel": "Avión",
+    "subclass": "Caza",
+    "terrain": "land",
+    "hp": 200,
+    "atk": 85,
+    "pop": 4,
+    "trainSec": 9,
+    "cost": {
+      "coins": 250,
+      "wood": 20,
+      "oil": 75
+    },
+    "strongVs": "Bombarderos / Infantería"
+  },
+  "bomber": {
+    "id": "bomber",
+    "name": "Bombardero Pesado",
+    "branch": "air",
+    "branchLabel": "Avión",
+    "subclass": "Bombardero",
+    "terrain": "land",
+    "hp": 290,
+    "atk": 115,
+    "pop": 5,
+    "trainSec": 12,
+    "cost": {
+      "coins": 340,
+      "wood": 30,
+      "oil": 105
+    },
+    "strongVs": "Blindados / Destructores"
+  },
+  "destroyer": {
+    "id": "destroyer",
+    "name": "Destructor Naval",
+    "branch": "sea",
+    "branchLabel": "Barco",
+    "subclass": "Buque",
+    "terrain": "water",
+    "hp": 330,
+    "atk": 98,
+    "pop": 5,
+    "trainSec": 10,
+    "cost": {
+      "coins": 300,
+      "wood": 60,
+      "oil": 80
+    },
+    "strongVs": "Submarinos / Cazas"
+  },
+  "submarine": {
+    "id": "submarine",
+    "name": "Submarino Táctico",
+    "branch": "sea",
+    "branchLabel": "Barco",
+    "subclass": "Submarino",
+    "terrain": "water",
+    "hp": 230,
+    "atk": 125,
+    "pop": 5,
+    "trainSec": 12,
+    "cost": {
+      "coins": 360,
+      "wood": 40,
+      "oil": 110
+    },
+    "strongVs": "Buques / Bombarderos"
+  },
+  "titan": {
+    "id": "titan",
+    "name": "Titán Coloso",
+    "branch": "titan",
+    "branchLabel": "Titán",
+    "subclass": "Coloso",
+    "terrain": "land",
+    "hp": 680,
+    "atk": 185,
+    "pop": 8,
+    "trainSec": 15,
+    "cost": {
+      "coins": 620,
+      "wood": 100,
+      "oil": 210
+    },
+    "strongVs": "Unidad élite multipropósito"
+  }
+}
